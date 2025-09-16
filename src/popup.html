@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JiraClock</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div id="container" class="container">
+      <h1>JiraClock</h1>
+
+      <section class="date-section">
+        <label for="worklogDate">Data do Worklog:</label>
+        <input type="date" id="worklogDate" class="worklog-date-input" />
+        <button id="getWorklogButton" class="get-worklog-date-button">
+          📅 Buscar Worklog
+        </button>
+      </section>
+
+      <div class="table-container">
+        <table class="worklog-items-table" id="worklog-items">
+          <thead>
+            <tr>
+              <th class="jira-number-column-item">Jira #</th>
+              <th class="time-spent-column-item">Tempo Gasto</th>
+              <th class="comment-column-item">Comentário</th>
+              <th class="action-column-item">Ação</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Worklog items will be populated here -->
+          </tbody>
+        </table>
+      </div>
+
+      <div class="total-section">
+        <h2 class="total-hours-label">
+          Total: <span id="totalHours">0h</span>
+        </h2>
+        <button id="save" class="save-button" aria-label="Salvar Tudo">
+          💾 Salvar Worklogs
+        </button>
+      </div>
+
+      <section class="bulk-section">
+        <label for="worklog">Cole seu worklog formatado aqui:</label>
+        <textarea
+          class="worklog-textarea"
+          id="worklog"
+          placeholder="Exemplo: PROJ-123 2h 30m Implementando nova funcionalidade&#10;PROJ-124 1h 15m Correção de bug&#10;PROJ-125 3h 45m Testes automatizados"
+        ></textarea>
+        <button id="addWorklogs" class="add-worklogs-button">
+          ➕ Adicionar Worklogs
+        </button>
+      </section>
+
+      <div id="status" class="hidden"></div>
+    </div>
+
+    <div class="error_status hidden">
+      <h2 class="error-status-label">
+        ⚠️ Por favor, vá para
+        <a target="_blank" href="options.html" class="error-options-link"
+          >Configurações</a
+        >
+        e certifique-se de que você está logado no Jira e que o Hostname do Jira
+        está correto.
+      </h2>
+    </div>
+
+    <div id="loading" class="hidden">
+      <img src="img/spinner.svg" aria-hidden="true" />
+    </div>
+
+    <script src="lib/axios.min.js" defer></script>
+    <script src="js/jira-helper.js"></script>
+    <script src="js/jira-parser.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

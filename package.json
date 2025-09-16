@@ -1,0 +1,90 @@
+{
+  "name": "jira-clock",
+  "version": "1.0.0",
+  "description": "Plugin Chrome para controle de tempo no Jira",
+  "type": "module",
+  "main": "dist/jira-parser.js",
+  "directories": {
+    "test": "tests",
+    "src": "src",
+    "dist": "dist"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:extension": "vite build --mode extension",
+    "preview": "vite preview",
+    "test": "vitest",
+    "test:ui": "vitest --ui",
+    "test:run": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:watch": "vitest --watch",
+    "lint": "eslint . --ext .js,.ts,.jsx,.tsx --fix",
+    "lint:check": "eslint . --ext .js,.ts,.jsx,.tsx",
+    "type-check": "tsc --noEmit",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "package": "npm run build:extension && node scripts/package.js",
+    "deploy": "npm run test:run && npm run sync-version && npm run package && node scripts/deploy.js",
+    "version:major": "npm version --no-git-tag-version major && npm run sync-version",
+    "version:minor": "npm version --no-git-tag-version minor && npm run sync-version",
+    "version:patch": "npm version --no-git-tag-version patch && npm run sync-version",
+    "sync-version": "node scripts/sync-version.js",
+    "chrome:load": "npm run build:extension && node scripts/load-extension.js",
+    "chrome:reload": "node scripts/reload-extension.js"
+  },
+  "keywords": [
+    "chrome-extension",
+    "jira",
+    "time-tracking",
+    "productivity",
+    "worklog"
+  ],
+  "author": "Victor Oliveira <victor@example.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/victoroliveira/jira-clock.git"
+  },
+  "bugs": {
+    "url": "https://github.com/victoroliveira/jira-clock/issues"
+  },
+  "homepage": "https://github.com/victoroliveira/jira-clock#readme",
+  "devDependencies": {
+    "@types/chrome": "^0.0.254",
+    "@types/jest": "^29.5.8",
+    "@types/node": "^20.9.0",
+    "@typescript-eslint/eslint-plugin": "^6.12.0",
+    "@typescript-eslint/parser": "^6.12.0",
+    "@vitejs/plugin-react": "^4.1.1",
+    "@vitest/coverage-v8": "^1.0.0",
+    "@vitest/ui": "^1.0.0",
+    "archiver": "^6.0.2",
+    "chrome-webstore-upload": "^1.0.0",
+    "dotenv": "^16.3.1",
+    "eslint": "^8.54.0",
+    "eslint-config-prettier": "^9.0.0",
+    "eslint-plugin-import": "^2.29.0",
+    "eslint-plugin-jsx-a11y": "^6.8.0",
+    "eslint-plugin-prettier": "^5.0.1",
+    "eslint-plugin-react": "^7.33.2",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "fs-extra": "^11.1.1",
+    "jsdom": "^23.0.1",
+    "prettier": "^3.1.0",
+    "puppeteer": "^21.5.2",
+    "typescript": "^5.2.2",
+    "vite": "^5.0.0",
+    "vite-plugin-web-extension": "^4.0.0",
+    "vitest": "^1.0.0"
+  },
+  "dependencies": {
+    "axios": "^1.6.2",
+    "date-fns": "^2.30.0",
+    "zustand": "^4.4.7"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}

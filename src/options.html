@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JiraClock - Configurações</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>⚙️ Configurações do JiraClock</h1>
+      <p>Configure sua conexão com o Jira e personalize sua experiência</p>
+
+      <section class="settings-section">
+        <h2>🔗 Configuração de Conexão com Jira</h2>
+        <p>
+          Certifique-se de que você está logado no Jira neste navegador, então
+          configure seu Hostname do Jira e pressione Testar Conexão.
+        </p>
+
+        <div class="setting-item">
+          <label for="jiraUrl" class="setting-label">Hostname do Jira:</label>
+          <input
+            type="text"
+            id="jiraUrl"
+            class="setting-input"
+            placeholder="https://seu-dominio.atlassian.net"
+          />
+          <p class="setting-description">
+            URL base do seu Jira (ex: https://empresa.atlassian.net)
+          </p>
+        </div>
+
+        <div class="setting-item">
+          <button id="testConnection" class="btn btn-test-connection">
+            🔍 Testar Conexão
+          </button>
+          <div id="status" class="status"></div>
+        </div>
+
+        <div class="setting-item">
+          <h4>Autenticação Básica*</h4>
+          <p class="setting-description">
+            *Você provavelmente não precisa disso. Preencha apenas se a URL da
+            API do Jira for diferente do site do Jira que você usa, ou se a
+            conexão não funcionar mesmo após fazer login no Jira através do
+            Chrome.
+          </p>
+
+          <div class="auth-fields">
+            <div class="setting-item">
+              <label for="user" class="setting-label">Nome de Usuário:</label>
+              <input type="text" id="user" class="setting-input" />
+            </div>
+
+            <div class="setting-item">
+              <label for="password" class="setting-label">Senha:</label>
+              <input type="password" id="password" class="setting-input" />
+            </div>
+          </div>
+        </div>
+
+        <div class="setting-item">
+          <h4>Token de Aplicativo*</h4>
+          <p class="setting-description">
+            *Preencha apenas se exigido pela sua API do Jira. Consulte seu
+            departamento de TI para assistência.
+          </p>
+
+          <div class="setting-item">
+            <label for="token" class="setting-label">Token:</label>
+            <input type="text" id="token" class="setting-input" />
+          </div>
+        </div>
+      </section>
+
+      <div class="actions">
+        <button id="save" class="btn btn-primary">
+          💾 Salvar Configurações
+        </button>
+      </div>
+    </div>
+
+    <script src="lib/axios.min.js" defer></script>
+    <script src="js/jira-helper.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>
